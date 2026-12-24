@@ -11,6 +11,6 @@ Everything Fiyin reads is in `dist/js/content.js`: captions, rivals, gifts and h
 `npm start`, then open http://localhost:8000. `npm test` checks scoring and unlocking.
 
 ## Put it online
-Import the repo in Vercel, pick this branch, and set the output directory to `dist`. No build command.
+Import the repo in Vercel and press Deploy. `vercel.json` already has the settings.
 
 Add `#reset` to the link to wipe progress on your own device before testing again.
