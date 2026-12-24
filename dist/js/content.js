@@ -1,15 +1,27 @@
 // All the words live here, Essy. Change anything between the quotes.
 
 export const HOME={
-  title:'well, hello, fiyin',
-  text:'I could have sent you a Christmas text like a normal person. I built you four games instead, and there’s a real gift riding on your score.',
+  title:'Merry Christmas, Batman.',
+  text:'I like that somewhere along the line, talking to you became part of my everyday life. I wish I could see you more often, but today I wanted you to have something that was made just for you.',
+  extra:'A little bit of what you love, a little bit of what I like about you, and something I’ve been meaning to tell you. Take your time, okay?',
 };
 
-// Gifts: "min" is the number of points he needs. The best one he reaches is the one he wins.
+// One attainable wish, rather than a list of things Essy has to buy.
+export const WISH_MIN=600;
 export const GIFTS=[
-  {min:0,  id:'surprise',name:'a surprise from momma',short:'surprise',note:'You’ll find out what it is when you see me. No, I won’t give you a hint.'},
-  {min:450,id:'mono',    name:'a Monoposto subscription',short:'Monoposto sub',note:'Now you can race whenever you like and tell me about every single lap.'},
-  {min:800,id:'watch',   name:'a wristwatch',short:'wristwatch',note:'So you’ll never have an excuse for replying late.'},
+  {min:0,id:'surprise',name:'a Christmas keepsake',short:'a keepsake',note:'A little card to remember today. You haven’t missed out on the important part of this Christmas, by the way.'},
+  {min:WISH_MIN,id:'wish',name:'one Christmas wish',short:'a wish',note:'You get to ask me for a Christmas gift of your choice. If it’s something I can afford, I’ll get it for you. Choose wisely, Batman.'},
+];
+
+// These are the small messages that lead him from one part of the gift to the next.
+export const CHAPTERS=[
+  {title:'First, a little something for the developer.',text:'Of course I had to include what you do. Three small things to fix. Relax, it’s Christmas, not a technical interview.'},
+  {title:'I couldn’t leave out the racing.',text:'I know how much you enjoy this one, so I’ve given you a seat at Essy Racing. Your team principal might be a little biased.'},
+  {title:'And then there’s Messi.',text:'I could hardly make something for you without including the man you idolise. Five penalties, number 10. Let’s see what you’ve got.'},
+  {title:'A little break from the competition.',text:'There are five things on this tree that I wanted you to know. Open them whenever you’re ready.'},
+  {title:'Now, something you can keep.',text:'You’ve done all the hard work. Let’s see what your points unlocked. Whatever the score, the rest is still yours.'},
+  {title:'Something to look forward to.',text:'One thing I want more of is time with you. Pick something we can actually do together.'},
+  {title:'Before you go, Batman.',text:'There’s one more thing. No game, no points, no right answer. This one is just for you.'},
 ];
 
 export const LEVELS=[
@@ -36,23 +48,23 @@ export const RIVALS=[
 ];
 // Essy on the radio. Each line is only ever used once.
 export const RADIO={
-  start:['Your girlfriend believes in you. No pressure.','Lights out, Batman. Bring my car back in one piece.'],
+  start:['I’m right here on the radio. Go on, Batman.','Lights out, Batman. Bring my car back in one piece.'],
   pass:['{r} has been handled. Next.','You passed {r} like he owed you money.','Bye, {r}. Drive safe.','That move on {r} was very attractive.','{r} is going to need a minute.','One more down. {r} will cry about it later.','You didn’t even wave at {r}.','Clean. Tell {r} I said Merry Christmas.','Did {r} even see you?','I just screamed. That was {r}!'],
   lost:['{r} got you there. We move.','Excuse me, who let {r} through?','I’m not angry about {r}. I’m just disappointed.','Go and collect your position back from {r}.','{r} is feeling himself. Humble him.'],
-  off:['Track limits. Interesting driving choices, Fiyin.','That’s snow. The track is the grey part.','Are you sightseeing?','The trees did nothing to you.','Tyres on the road, my love.'],
+  off:['Track limits. Interesting driving choices, Fiyin.','That’s snow. The track is the grey part.','Are you sightseeing?','The trees did nothing to you.','Tyres on the road, Batman.'],
   hit:['That’s {r}’s car, not a trolley.','{r} would like your insurance details.','We’re not playing bumper cars.','Gentle! {r} has a family.'],
   cane:['Sugar rush. Use it well.','Candy cane power. Very scientific.','Go, go, go!'],
   gifts:['Shopping during a race. I respect it.','Ten presents! Are any of those for me?'],
   drs:['DRS is open. Go and get him.','Rear wing open. Fly!','Zoom. That’s the technical term.'],
   lap2:['Handsome and fast? Pick a struggle.'],
-  lap3:['Last lap. Momma is watching.'],
+  lap3:['Last lap, Batman. I’m still cheering.'],
   lead:['P1! I’m telling everybody that’s my man.'],
   fastest:['Fastest lap! Show-off.'],
 };
 export const RACE_END=[
   {p:1,t:'you won the Christmas GP',s:'I’d like to thank the team owner, who is also very attractive.'},
   {p:3,t:'that’s a podium',s:'Stand up straight, they’re taking pictures.'},
-  {p:6,t:'solid points finish',s:'The car was heavy. It was full of my love.'},
+  {p:6,t:'solid points finish',s:'Look at you. I’ll take that.'},
   {p:8,t:'you finished, and that’s what counts',s:'The team owner is biased, so you still have the seat.'},
 ];
 
@@ -72,19 +84,19 @@ export const BUGS=[
    yes:'Correct. It’s you. Annoying, isn’t it?',no:['','Gifts are nice, but think about who’s getting them.','That’s the symptom. Find the cause.','Flattering, and I’ll remember it. But no.']},
   {file:'gift.css',code:['.box {','  display: grid;','  /* one line missing */','}'],box:['display:grid;place-items:center','display:grid;text-align:center','display:grid'],
    q:'Centre the present. Yes, really.',o:['place-items: center;','text-align: center;','margin: vibes;'],a:0,
-   yes:'You centred a div on Christmas Day. I’ve never been more attracted to you.',no:['','Nothing moved. We’ve all been there.','I respect it, but the browser doesn’t.']},
+   yes:'You centred a div on Christmas Day. I’ll try not to be too impressed.',no:['','Nothing moved. We’ve all been there.','I respect it, but the browser doesn’t.']},
   {file:'Gift.tsx',code:['function Gift() {','  const [open, setOpen] = useState(false);','  return (','    <button onClick={setOpen(true)}>','      {open ? "love" : "Open me"}','    </button>','  );','}'],lines:true,
    q:'This crashes before you can open it. Tap the broken line.',a:3,
-   yes:'Yes! Too many re-renders. Same thing happens in my head when you text.',no:'That line is innocent. Look at what happens on click.'},
+   yes:'Yes! Too many re-renders. Good thing I didn’t pay you to build this.',no:'That line is innocent. Look at what happens on click.'},
 ];
 
 // ---- Tree ----
 export const ORNAMENTS=[
-  {t:'a reminder',b:'You look really good, by the way. Consider this your Christmas reminder.'},
-  {t:'a thank you',b:'You’ve thought about what to give me, and you’ve given what you could. I notice the little ways you care. They mean a lot to me.'},
-  {t:'for the developer',b:'I hope you give yourself enough credit for everything you’re working towards. I’m rooting for you.'},
-  {t:'something to look forward to',b:'Seeing more of you in person. Our schools are doing entirely too much.'},
-  {t:'a free pass',b:'Good for one “momma was wrong”, said out loud, with my full chest. Works once, so choose your moment.'},
+  {t:'a little compliment',b:'You’re sweet with your words. And quite handsome, too, but you’ve heard enough about that today.'},
+  {t:'something I notice',b:'I notice that you think about what would make me happy, even when you can only do a little. It matters to me more than you probably realise.'},
+  {t:'for the days that feel a bit long',b:'I know you’re putting a lot into the things you want to do. I hope you give yourself some credit for how far you’ve come, too. I’m rooting for you.'},
+  {t:'something I enjoy',b:'I like hearing about your day. Even when neither of us has anything remotely interesting to report, I’m still quite happy to hear from you.'},
+  {t:'one very generous free pass',b:'Good for one “Essy was wrong”, said out loud, with my full chest. Works once. Please use it responsibly.'},
 ];
 
 // ---- Dates ---- (art: which picture goes on the card)
@@ -101,10 +113,11 @@ export const DATES=[
 // ---- Letter ----
 export const LETTER=[
   'Fiyin,',
-  'I didn’t know what to get you for Christmas, so I did the reasonable thing and made you a whole website.',
-  'It’s funny to think we met as interns at Nithub. For months we were just two people who had a deep conversation every now and then. Now we talk every single day, and it’s one of my favourite parts of the day.',
-  'I wish I saw you more. Since our schools have refused to move closer together, this is me showing up on your screen instead.',
-  'Thank you for being sweet to me, and for caring the way you do. I notice it, even when I’m busy making fun of you.',
-  'I love you. Merry Christmas, Batman.',
+  'I hope I got a few smiles out of you today. I had fun making this for you, even though I probably gave it a little more attention than I originally planned.',
+  'I’ve really enjoyed getting to know you these past few months. I like that we can go from a proper conversation about something serious to teasing each other over the most ridiculous things. And somehow, hearing about your day has become one of the things I look forward to in mine.',
+  'You’re really sweet to me, you know. I notice the effort you make, the things you think to do for me, and the way you care even in the smallest ways. I appreciate it. You don’t have to do anything extraordinary for those things to mean something to me.',
+  'I hope the coming year is good to you. I hope the things you’ve been working towards start to fall into place, and that you get to do work you’re proud of. On the days when things don’t quite go your way, I hope you’re kind to yourself, too. I’m rooting for you, Fiyin.',
+  'I wish we got to see each other more often, but I’m happy we found our way into each other’s everyday lives. I’m looking forward to more time with you, and getting to know all the other sides of you I haven’t met yet.',
+  'Merry Christmas, Batman. I love you.',
 ];
-export const SIGN='Essy (yes, momma)';
+export const SIGN='Essy';
