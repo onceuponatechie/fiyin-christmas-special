@@ -1,5 +1,6 @@
 import * as A from './art.js';import {HOME,LEVELS,GIFTS,CHAPTERS,WISH_MIN,SIGN} from './content.js';import * as St from './state.js';
-import {confetti,sfx,setSound} from './fx.js';import {code,tree,prize,date,letter} from './small.js';import {shoot} from './shoot.js';
+import {confetti,sfx,setSound} from './fx.js';
+import {revealJourney} from './journey-transition.js';import {code,tree,prize,date,letter} from './small.js';import {shoot} from './shoot.js';
 const $=i=>document.getElementById(i),app=$('app'),bar=$('bar');
 if(location.hash==='#reset'){try{localStorage.removeItem(St.KEY)}catch{}history.replaceState(null,'',location.pathname+location.search)}
 let raw=null;try{raw=localStorage.getItem(St.KEY)}catch{}
@@ -26,7 +27,7 @@ function home(){
   let opening=false;const open=()=>{if(opening)return;opening=true;$('unseal').classList.add('opening');$('openInvite').disabled=true;sfx.tap();setTimeout(()=>{if(!$('unseal')?.isConnected)return;S.introSeen=true;save();welcome()},matchMedia('(prefers-reduced-motion: reduce)').matches?0:520)};
   $('unseal').onclick=$('openInvite').onclick=open
 }
-function welcome(){storyShell(`<section class="story-door welcome-door"><article class="welcome-paper"><span class="story-kicker">Just for you, Batman.</span><h1>${HOME.title}</h1><p>${HOME.text}</p><p>${HOME.extra}</p><div class="welcome-sign">From ${SIGN}</div><button class="btn g" id="st">${St.current(S)===0&&!St.total(S)?'Let’s begin':'Keep going'}</button></article><span class="door-sparkle" aria-hidden="true">✦</span></section>`);$('st').onclick=()=>{sfx.tap();S.introSeen=true;save();path()}}
+function welcome(){storyShell(`<section class="story-door welcome-door"><article class="welcome-paper"><span class="story-kicker">Just for you, Batman.</span><h1>${HOME.title}</h1><p>${HOME.text}</p><p>${HOME.extra}</p><div class="welcome-sign">From ${SIGN}</div><button class="btn g" id="st">${St.current(S)===0&&!St.total(S)?'Let’s begin':'Keep going'}</button></article><span class="door-sparkle" aria-hidden="true">✦</span></section>`);$('st').onclick=()=>{const button=$('st');if(button.disabled)return;button.disabled=true;sfx.tap();S.introSeen=true;save();revealJourney(app,bar,path)}}
 function closing(){storyShell(`<section class="story-door ending-door"><article class="final-card in"><span class="story-kicker">25 December, 2026</span><div class="ending-star" aria-hidden="true">✦</div><h1>Merry Christmas, Batman.</h1><p>That’s everything I made for you. I hope it made you smile.</p><span class="welcome-sign">${SIGN}</span><button class="btn w" id="revisit">Reopen your Christmas journey</button></article></section>`);$('revisit').onclick=()=>{sfx.tap();path()}}
 
 const LOOK={code:['#7b4bff','#5a2fd6',A.code],race:['#17294d','#0a152c',A.helmet],shoot:['#22b45d','#16894a',A.ball],tree:['#3db8ff','#1b8fdc',A.pine],prize:['#ffc800','#e0a100',()=>A.gift('#ff4b4b','#d8343c','#fff','#dff3ff')],date:['#ff6fb5','#dd4a94',()=>A.gift(A.C.sky,A.C.skyD,'#fff',A.C.iceD)],letter:['#ff4b4b','#d8343c',A.envelope]};

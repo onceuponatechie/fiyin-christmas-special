@@ -114,10 +114,10 @@ export const DATES=[
 export const LETTER=[
   'Fiyin,',
   'I hope I got a few smiles out of you today. I had fun making this for you, even though I probably gave it a little more attention than I originally planned.',
-  'I’ve really enjoyed getting to know you these past few months. I like that we can go from a conversation about something serious to you sending me the most unserious things you find on Twitter. Between the screenshots that make me laugh and the outright weird Reddit posts you send me, I never quite know what I’m about to open. And somehow, hearing about your day has become one of the things I look forward to in mine.',
+  'I’ve really enjoyed getting to know you these past couple of months. I like that we can go from a conversation about something serious to you sending me the most unserious things you find on Twitter. Between the screenshots that make me laugh and the outright weird Reddit posts you send me, I never quite know what I’m about to open. And somehow, hearing about your day has become one of the things I look forward to in mine.',
   'You’re really sweet, you know. I notice the effort you make and the way you care even in the smallest ways. I appreciate it. You don’t have to do anything extraordinary for those things to mean something to me.',
   'I hope the coming year is good to you. I hope the things you’ve been working towards start to fall into place, and that you get to do work you’re proud of. On the days when things don’t quite go your way, I hope you’re kind to yourself, too. I’m rooting for you, Fiyin.',
-  'I wish we got to see each other more often, but I’m happy we found our way into each other’s everyday lives. I’m looking forward to more time with you, and getting to know all the other sides of you I haven’t met yet.',
+  'I’m happy we found our way into each other’s everyday lives. I’m looking forward to getting to know all the other sides of you I haven’t met yet.',
   'Merry Christmas, Batman. I love you.',
 ];
 export const SIGN='Estherr';
