@@ -2,10 +2,10 @@
 import * as A from './art.js';
 const load=src=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=src});
 export const artImage=(inner,vb='-160 -180 320 360',w=900,h=1012)=>load('data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="${w}" height="${h}">${inner}</svg>`));
-const ART={goat:()=>A.goat({mood:'happy'}),f1:()=>A.f1('#fff','#dff3ff'),trophy:A.trophy,penguin:A.penguin,ginger:A.ginger,code:A.code,snowman:A.snowman,watch:A.watch,mono:()=>A.helmet(),surprise:()=>A.gift()};
-const BOX={trophy:'-85 -80 170 160',code:'-90 -75 180 160',watch:'-85 -85 170 170',mono:'-80 -80 160 160',surprise:'-80 -100 160 170',ginger:'-95 -110 190 210',penguin:'-105 -115 210 225',snowman:'-135 -140 270 265',goat:'-115 -165 230 335',f1:'-170 -120 340 200'};
+const ART={goat:()=>A.goat({mood:'happy'}),f1:()=>A.f1('#fff','#dff3ff'),trophy:A.trophy,penguin:A.penguin,ginger:A.ginger,code:A.code,snowman:A.snowman,wish:()=>A.gift(A.C.red,A.C.redD,A.C.yel,A.C.yelD),surprise:()=>A.gift()};
+const BOX={trophy:'-85 -80 170 160',code:'-90 -75 180 160',wish:'-80 -100 160 170',surprise:'-80 -100 160 170',ginger:'-95 -110 190 210',penguin:'-105 -115 210 225',snowman:'-135 -140 270 265',goat:'-115 -165 230 335',f1:'-170 -120 340 200'};
 const cache={};
-export async function drawCard({t,b,bg,dk,art,head,foot}){const key=t+head;if(cache[key])return cache[key];
+export async function drawCard({t,b,bg,dk,art,head,foot,stamp=null}){const key=JSON.stringify([t,b,bg,dk,art,head,foot,stamp]);if(cache[key])return cache[key];
   await Promise.all(['700 90px Fredoka','700 40px Round','800 40px Round'].map(f=>document.fonts.load(f).catch(()=>0)));
   const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
   x.fillStyle=bg;x.fillRect(0,0,1080,1920);
@@ -19,6 +19,7 @@ export async function drawCard({t,b,bg,dk,art,head,foot}){const key=t+head;if(ca
   x.drawImage(img,540-vw*k/2,1190-vh*k,vw*k,vh*k);
   x.textAlign='center';x.fillStyle='#fff';x.font='700 132px Fredoka';x.fillText(head,540,250);
   x.font='700 46px Round';x.fillText('fiyin + essy',540,130);
+  if(stamp){x.save();x.translate(785,392);x.rotate(-.14);x.fillStyle='#fff3ac';x.strokeStyle='#17294d';x.lineWidth=8;x.beginPath();x.roundRect(-195,-55,390,110,18);x.fill();x.stroke();x.lineWidth=3;x.beginPath();x.roundRect(-183,-43,366,86,12);x.stroke();x.fillStyle='#17294d';x.font='800 48px Round';x.textBaseline='middle';x.fillText(stamp,0,0);x.restore()}
   const wrap=(t,y,size,lh,font,col,w)=>{x.font=`${font.split('|')[0]} ${size}px ${font.split('|')[1]}`;x.fillStyle=col;let row='',out=[];for(const word of t.split(' ')){if(x.measureText(row+word).width>w&&row){out.push(row.trim());row=''}row+=word+' '}out.push(row.trim());out.forEach((l,i)=>x.fillText(l,540,y+i*lh));return y+out.length*lh};
   let y=wrap(t,1350,92,98,'700|Fredoka','#17294d',920);y=wrap(b,y+4,47,63,'700|Round','#3c4b57',900);
   x.strokeStyle='#cfd8de';x.lineWidth=6;x.setLineDash([18,20]);x.beginPath();x.moveTo(90,1778);x.lineTo(990,1778);x.stroke();x.setLineDash([]);

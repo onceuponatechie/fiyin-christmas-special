@@ -139,3 +139,35 @@ main:focus{outline:0}[hidden]{display:none!important}
 .kick .team{top:calc(14px + env(safe-area-inset-top));left:14px;translate:none;width:min(430px,calc(100% - 84px))}.kick .flash{top:66%}
 @media(max-width:800px){.treebox svg{max-height:48svh;width:100%}.treelv .lv{padding-top:0}.note{min-height:0;padding:20px;margin:12px 0 18px}.note p{font-size:18px}.note h3{font-size:26px}}
 @media(max-width:560px){.mark em{display:none}#bar{gap:10px}}.mark em{font-style:normal}.mark:last-child{transform:translateX(-50%)}
+
+/* A little warmth around the original game experience. The game HUDs are unchanged. */
+#christmasSnow{display:none;position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:12}
+.snow-on #christmasSnow{display:block}
+#christmasSnow i{position:absolute;left:var(--x);top:-16px;width:var(--size);height:var(--size);opacity:.65;animation:christmas-fall var(--duration) var(--delay) linear infinite;will-change:transform}
+#christmasSnow .flake{border-radius:50%;background:#fff;box-shadow:0 0 0 1px #b9e0fa88,0 1px 6px #c4d9e544}
+#christmasSnow .glint{background:#f3c34b;clip-path:polygon(50% 0,63% 36%,100% 50%,63% 64%,50% 100%,37% 64%,0 50%,37% 36%);opacity:.62}
+@keyframes christmas-fall{0%{transform:translate3d(0,-20px,0) rotate(0)}50%{transform:translate3d(var(--drift),50vh,0) rotate(150deg)}100%{transform:translate3d(0,105vh,0) rotate(270deg)}}
+.home{background:radial-gradient(ellipse at 75% 27%,#fff3d4 0%,#fffdf8 40%,#fff 75%)}
+.home .copy{gap:16px}.home .copy p{max-width:39ch;line-height:1.5}
+.gift-kicker{font-size:14px;font-weight:800;color:var(--greenD);letter-spacing:.035em}
+.home .copy .home-extra{font-size:18px;color:var(--ink)}
+.home .btn{margin-top:6px}
+.chapter-note{display:flex;gap:12px;align-items:flex-start;max-width:470px;margin:12px auto 28px;padding:19px 20px;border-radius:18px;background:#fff9e8;border:2px solid #f1d993;box-shadow:0 4px 0 #f1dfb0;color:var(--navy);scroll-margin-top:100px;animation:in .35s ease-out}
+.chapter-spark{color:#bf870d;font-size:28px;line-height:1.1;flex:none}
+.chapter-note h2{font-size:24px;text-wrap:balance;margin:0 0 8px}
+.chapter-note p{font:500 16px/1.5 Round,system-ui,sans-serif;color:var(--ink)}
+.chapter-note small{display:block;border-top:1px solid #e6d69f;margin-top:12px;padding-top:10px;font-size:13px;line-height:1.4;color:#5b704e;font-weight:700}
+.chapter-note+.stop.now{margin-top:64px}
+.wish-reveal .tiers{grid-template-columns:repeat(2,minmax(0,1fr));max-width:440px}
+.wish-score{display:flex;align-items:baseline;justify-content:center;gap:8px;color:var(--navy);background:#fff5ce;padding:8px 20px;border:2px solid #efd179;border-radius:15px}
+.wish-score b{font:700 32px var(--head)}.wish-score span{font-size:15px;font-weight:700}
+.date-selection{font-size:14px;font-weight:800;color:var(--greenD);background:#dff8e7;border:2px solid #a9e5b7;border-radius:10px;padding:4px 12px}
+.cardimg.rendering{opacity:.55;transition:opacity .15s}
+.letterlv{background:radial-gradient(ellipse at 50% 30%,#e74c4b 0%,#ce353e 75%);gap:20px}
+.letter-intro{color:#fff5e4;text-align:center;font-weight:700;max-width:34ch}
+.sheet{background:#fffcf3;box-shadow:0 10px 0 #a82730;font-size:25px;line-height:1.5;gap:18px}
+.letter-date{font:700 14px/1.4 Round,system-ui,sans-serif;letter-spacing:.07em;color:#997841;text-align:right}
+.sheet .sg{margin-top:4px}
+@media(max-width:760px){.home .copy{gap:12px}.home .copy p{font-size:17px;max-width:38ch}.home .copy .home-extra{font-size:16px}.gift-kicker{font-size:12px}.home .pic{max-height:38svh}.home .top{padding-top:20px;gap:8px}.home h1{font-size:clamp(38px,9.5vw,56px)}.home .btn{margin-top:4px}.chapter-note{padding:15px 14px;margin-bottom:22px;scroll-margin-top:85px}.chapter-note h2{font-size:21px}.chapter-note p{font-size:15px}.chapter-spark{font-size:24px}}
+@media(max-width:480px){.sheet{font-size:23px;line-height:1.45;padding:28px 23px}.letter-date{font-size:12px}.letterlv h2{font-size:36px;text-align:center}.letter-intro{font-size:16px}}
+@media(prefers-reduced-motion:reduce){#christmasSnow{display:none!important}}

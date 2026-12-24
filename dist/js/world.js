@@ -62,7 +62,7 @@ export function world(S,scene){const t=S.track,N=t.N,L=t.len;let seed=42;const r
   const lamps=[];{const g=new T.Group();g.add(new T.Mesh(merge([[box(.7,8,.7),0xff4b4b,M(-HALF-2,4)],[box(.7,8,.7),0xff4b4b,M(HALF+2,4)],[box(HALF*2+5,2.4,.8),NAVY,M(0,8.2)]]),mat()));const bn=new T.Mesh(new T.PlaneGeometry(HALF*2+3,2),new T.MeshBasicMaterial({map:label('ESSY RACING  ·  CHRISTMAS GP','#17294d','#ffffff',1280,128,80)}));bn.position.set(0,8.2,-.42);bn.rotation.y=Math.PI;g.add(bn);
     for(let i=0;i<5;i++){const l=new T.Mesh(new T.SphereGeometry(.42,12,8),new T.MeshBasicMaterial({color:0x31405f}));l.position.set(2.6-i*1.3,6.5,-.3);g.add(l);lamps.push(l)}place(g,6,0,0)}
   // boards along the walls
-  const words=[['GO FIYIN GO','#ffc800','#17294d'],['ESSY RACING','#ff4b4b','#fff'],['MERRY CHRISTMAS','#22b45d','#fff'],['BATMAN','#17294d','#ffc800'],['NITHUB','#3db8ff','#17294d'],['MOMMA IS WATCHING','#ff6fb5','#17294d'],['NUMBER 10','#fff','#17294d']].map(w=>new T.MeshBasicMaterial({map:label(w[0],w[1],w[2],768,128,84)}));
+  const words=[['GO FIYIN GO','#ffc800','#17294d'],['ESSY RACING','#ff4b4b','#fff'],['MERRY CHRISTMAS','#22b45d','#fff'],['BATMAN','#17294d','#ffc800'],['CHRISTMAS GP','#3db8ff','#17294d'],['ESSY IS CHEERING','#ff6fb5','#17294d'],['NUMBER 10','#fff','#17294d']].map(w=>new T.MeshBasicMaterial({map:label(w[0],w[1],w[2],768,128,84)}));
   for(let p=40,j=0;p<L-30;p+=62,j++){const o=t.at(p+GRID,{});const s=o.k>.004?1:o.k<-.004?-1:(j%2?1:-1);const m=new T.Mesh(new T.PlaneGeometry(11,1.85),words[j%words.length]);place(m,p,s*(HALF+6.4),1.05,Math.PI+s*.5)}
   // trees, kept clear of every part of the road
   const free=(x,z,r)=>{for(let i=0;i<N;i+=4){const dx=x-t.x[i],dz=z-t.z[i];if(dx*dx+dz*dz<r*r)return false}return true};
