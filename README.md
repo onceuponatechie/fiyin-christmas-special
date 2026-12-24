@@ -1,11 +1,16 @@
 # The Fiyin Christmas Special
-A personal, mobile-first Christmas arcade for Fiyin. Static ES modules, Canvas 2D games, locally stored progress. No backend or account required.
 
-## Run
-Serve the `dist` directory with a local static server (e.g. `python3 -m http.server 8000 --directory dist`). Open localhost:8000.
+Four games, one real gift, one date and one letter. Plain HTML, CSS and ES modules. No build step, no accounts, no backend.
 
-## Score and gifts
-Maximum 1,000 points. Reward thresholds and text are in `dist/core.mjs` (draft pending Essy's approval). Dates do not award or cost points. The shareable date ticket is generated locally as a PNG. Progress is saved on this device, not synced.
+**Order:** code warm-up, Grand Prix, penalties, tree, gift, date, letter. Each one only opens when the one before it is finished.
 
-## Testing
-`node --test tests/*.test.mjs`.
+## Change the words
+Everything Fiyin reads is in `dist/js/content.js`: captions, rivals, gifts and how many points they need, dates, and the letter.
+
+## Run it
+`npm start`, then open http://localhost:8000. `npm test` checks scoring and unlocking.
+
+## Put it online
+Import the repo in Vercel, pick this branch, and set the output directory to `dist`. No build command.
+
+Add `#reset` to the link to wipe progress on your own device before testing again.
