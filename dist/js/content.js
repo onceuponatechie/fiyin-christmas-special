@@ -86,13 +86,13 @@ export const BUGS=[
    note:'I like having you to talk to about the little things that happen in my day. Even the ones that really didn’t need reporting.',
    yes:'There you go. Some things are worth making visible.'},
   {file:'Inbox.tsx',kind:'inbox',q:'Something isn’t quite right with this inbox. Fix the click handler, run the preview, and open the notification.',
-   note:'I never know whether the next link you send me is going to make me laugh or have me raising an eyebrow. Please don’t stop sending them.',
+   note:'I never know whether the next screenshot you send me is going to make me laugh or have me raising an eyebrow. Please don’t stop sending them.',
    yes:'Okayyy, the inbox works. You may now resume your very important work of sending me random things.'},
 ];
 
 // ---- Tree ----
 export const ORNAMENTS=[
-  {t:'a compliment',b:'You’re really handsome, by the way. I don’t think I’ve actually told you that. So there you go. Don’t let it get to your head.'},
+  {t:'a compliment',b:'You’re handsome, by the way. I don’t think I’ve actually told you that. So there you go. Don’t let it get to your head.'},
   {t:'a small confession',b:'Sometimes your name pops up on my phone and I’m already smiling before I’ve even opened the message. So much for being nonchalant.'},
   {t:'an unsolicited report',b:'Your flirting is working, by the way. This is all the feedback you’re getting. I refuse to be responsible for what it does to your ego.'},
   {t:'the Batman clause',b:'Gotham is going to have to share you with me. I think that’s a perfectly reasonable arrangement.'},
@@ -102,10 +102,10 @@ export const ORNAMENTS=[
 // ---- Dates ---- (art: which picture goes on the card)
 export const DATES=[
   {t:'the Messi masterclass',b:'You pick his best match and explain why he’s the greatest. I ask annoying questions the whole way through.',bg:'#3db8ff',dk:'#1b8fdc',art:'goat'},
-  {t:'the bookstore dare',b:'We find a book for each other based purely on the title or cover. Then we have to explain our choices.',bg:'#ff4b4b',dk:'#d8343c',art:'ginger'},
+  {t:'the question jar',b:'We go somewhere quiet and bring a few questions we’ve never asked each other. No phones until we run out of things to say.',bg:'#ff4b4b',dk:'#d8343c',art:'ginger'},
   {t:'the competitive date',b:'Arcade games or board games. Winner gets bragging rights until the next time we play.',bg:'#ffb800',dk:'#e09a00',art:'trophy'},
-  {t:'the chill date',b:'We each nominate a movie, flip a coin, and watch the winner. Absolutely no productive activities.',bg:'#7b4bff',dk:'#5d30d6',art:'penguin'},
-  {t:'the portrait challenge',b:'Paper, pencils and ten minutes to draw each other. Artistic ability is very much optional. We keep the drawings.',bg:'#22b45d',dk:'#16894a',art:'snowman'},
+  {t:'my movie pick',b:'I pick a movie I think you’ll actually enjoy and try to convince you to watch it with me. Give me a chance, Batman.',bg:'#7b4bff',dk:'#5d30d6',art:'penguin'},
+  {t:'the developer date',b:'We build something completely useless together. I’m the client, and I will change my mind.',bg:'#22b45d',dk:'#16894a',art:'code'},
   {t:'the playlist swap',b:'We make each other a five-song playlist and listen together. I want the reasoning behind every single song.',bg:'#17294d',dk:'#0d1a35',art:'surprise'},
   {t:'a little adventure',b:'Pick a place neither of us has been. We explore it, take pictures and see what we find.',bg:'#ff6fb5',dk:'#dd4a94',art:'snowman'},
 ];
@@ -114,7 +114,7 @@ export const DATES=[
 export const LETTER=[
   'Fiyin,',
   'I hope I got a few smiles out of you today. I had fun making this for you, even though I probably gave it a little more attention than I originally planned.',
-  'I’ve really enjoyed getting to know you these past few months. I like that we can go from a conversation about something serious to you sending me the most unserious things you find on Twitter. Between the screenshots that make me laugh and the links that are suspiciously flirty, I never quite know what I’m opening. And somehow, hearing about your day has become one of the things I look forward to in mine.',
+  'I’ve really enjoyed getting to know you these past few months. I like that we can go from a conversation about something serious to you sending me the most unserious things you find on Twitter. Between the screenshots that make me laugh and the outright weird Reddit posts you send me, I never quite know what I’m about to open. And somehow, hearing about your day has become one of the things I look forward to in mine.',
   'You’re really sweet, you know. I notice the effort you make and the way you care even in the smallest ways. I appreciate it. You don’t have to do anything extraordinary for those things to mean something to me.',
   'I hope the coming year is good to you. I hope the things you’ve been working towards start to fall into place, and that you get to do work you’re proud of. On the days when things don’t quite go your way, I hope you’re kind to yourself, too. I’m rooting for you, Fiyin.',
   'I wish we got to see each other more often, but I’m happy we found our way into each other’s everyday lives. I’m looking forward to more time with you, and getting to know all the other sides of you I haven’t met yet.',
