@@ -44,7 +44,7 @@ export function makeSim(track=build(),rand=Math.random){const L=track.len,o={},q
       if(c.ahead&&g<-4){c.ahead=false;emit('pass',{r:c.name})}else if(!c.ahead&&g>5){c.ahead=true;emit('lost',{r:c.name})}}
     for(const i of items){if(i.got)continue;const g=i.p-me.p;if(g<-4||g>4)continue;if(Math.abs(i.d-me.d)<1.9){i.got=true;if(i.t==='gift'){me.gifts++;emit('gift',{n:me.gifts})}else{me.boost=1.9;emit('cane')}}}
     const pos=1+cars.filter(c=>c.p>me.p).length;if(pos===1&&S.pos!==1)emit('lead');S.pos=pos;
-    const lap=Math.floor(me.p/L)+1;if(lap>me.lap&&me.p>0){S.laps.push(S.lapT);const fast=S.best===null||S.lapT<S.best;if(fast)S.best=S.lapT;if(lap<=LAPS){me.lap=lap;emit('lap',{n:lap,fast:fast&&S.laps.length>1})}S.lapT=0}
+    const lap=Math.floor(me.p/L)+1;if(lap>me.lap&&me.p>0&&S.laps.length<LAPS){S.laps.push(S.lapT);const fast=S.best===null||S.lapT<S.best;if(fast)S.best=S.lapT;if(lap<=LAPS){me.lap=lap;emit('lap',{n:lap,fast:fast&&S.laps.length>1})}S.lapT=0}
     if(me.p>=S.total&&!S.done){S.done=true;emit('finish',{pos})}};
   // A simple driver, used for tests and for the lap after the flag.
   S.auto=(skill=1)=>{at(me.p+14+me.v*.3,q);let w=clamp(-q.k*165,-4.6,4.6);for(const c of cars){const g=c.p-me.p;if(g>0&&g<30&&Math.abs(c.d-w)<2.7)w=c.d+(c.d>0?-3.3:3.3)}at(me.p,o);const push=me.v*me.v*o.k*.17;me.steer=clamp(((w-me.d)*2.2*skill-push*skill)/12.5,-1,1)};
