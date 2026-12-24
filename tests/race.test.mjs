@@ -4,3 +4,5 @@ test('a clean drive wins or gets close, and takes about two minutes',()=>{const 
 test('doing nothing finishes last but still finishes',()=>{const S=makeSim();S.go=true;while(!S.done&&S.t<600)S.step(1/60);assert.ok(S.done);assert.ok(S.pos>=7)});
 test('everything stays on the circuit and numbers stay sane',()=>{const S=makeSim();S.go=true;for(let i=0;i<8000&&!S.done;i++){S.auto(.8);S.step(1/60);for(const c of S.all)assert.ok(Number.isFinite(c.p+c.d+c.v)&&Math.abs(c.d)<16&&c.v>=0&&c.v<115)}});
 test('best lap survives the lap after the flag',()=>{const S=makeSim();S.go=true;while(!S.done){S.auto(1);S.step(1/60)}const b=S.best;for(let i=0;i<300;i++){S.auto(1);S.step(1/60)}assert.equal(S.best,b);assert.equal(S.laps.length,3)});
+
+test('the faster rivals reward good driving and DRS without making first place impossible',()=>{const strong=run(.85,1,true),casual=run(.65,1,false);assert.equal(strong.pos,1,JSON.stringify(strong));assert.ok(casual.pos>=3,JSON.stringify(casual));assert.ok(strong.t>100&&strong.t<170)});

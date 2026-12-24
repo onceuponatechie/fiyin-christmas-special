@@ -1,9 +1,9 @@
 // All the words live here, Essy. Change anything between the quotes.
 
 export const HOME={
-  title:'Merry Christmas, Batman.',
-  text:'I like that somewhere along the line, talking to you became part of my everyday life. I wish I could see you more often, but today I wanted you to have something that was made just for you.',
-  extra:'A little bit of what you love, a little bit of what I like about you, and something I’ve been meaning to tell you. Take your time, okay?',
+  title:'Well, hello, Fiyin.',
+  text:'I could have sent you a Christmas text like a normal person. Unfortunately, I had other ideas.',
+  extra:'So I made you a little something instead. A few things that reminded me of you, plus a few things I wanted you to know. You’re going to have to open them to find out.',
 };
 
 // One attainable wish, rather than a list of things Essy has to buy.
@@ -15,22 +15,22 @@ export const GIFTS=[
 
 // These are the small messages that lead him from one part of the gift to the next.
 export const CHAPTERS=[
-  {title:'First, a little something for the developer.',text:'Of course I had to include what you do. Three small things to fix. Relax, it’s Christmas, not a technical interview.'},
+  {title:'First, a little something for the developer.',text:'Of course I had to include what you do. Three little things to work on. Relax, it’s Christmas, not a technical interview. There’s a reason for each one.'},
   {title:'I couldn’t leave out the racing.',text:'I know how much you enjoy this one, so I’ve given you a seat at Essy Racing. Your team principal might be a little biased.'},
   {title:'And then there’s Messi.',text:'I could hardly make something for you without including the man you idolise. Five penalties, number 10. Let’s see what you’ve got.'},
   {title:'A little break from the competition.',text:'There are five things on this tree that I wanted you to know. Open them whenever you’re ready.'},
   {title:'Now, something you can keep.',text:'You’ve done all the hard work. Let’s see what your points unlocked. Whatever the score, the rest is still yours.'},
-  {title:'Something to look forward to.',text:'One thing I want more of is time with you. Pick something we can actually do together.'},
+  {title:'Something for later.',text:'This one has nothing to do with your points. Open it and see what I have in mind.'},
   {title:'Before you go, Batman.',text:'There’s one more thing. No game, no points, no right answer. This one is just for you.'},
 ];
 
 export const LEVELS=[
-  {id:'code',   name:'warm-up lap',        sub:'Three small bugs',     max:150},
+  {id:'code',   name:'warm-up lap',        sub:'Three little surprises',     max:150},
   {id:'race',   name:'the Christmas GP',   sub:'Three laps, seven rivals', max:450},
   {id:'shoot',  name:'the Messi test',     sub:'Five penalties',       max:300},
   {id:'tree',   name:'the tree',           sub:'Five little surprises', max:100},
   {id:'prize',  name:'your gift',          sub:'What your points won'},
-  {id:'date',   name:'our next date',      sub:'No points needed'},
+  {id:'date',   name:'something for later', sub:'Open to find out'},
   {id:'letter', name:'one last thing',     sub:'From me to you'},
 ];
 
@@ -38,13 +38,13 @@ export const LEVELS=[
 export const DRIVER={code:'FIY',name:'Fiyin',team:'Essy Racing',num:10};
 // Seven rivals. Change names and three-letter codes if you want.
 export const RIVALS=[
-  {code:'MOR',name:'Moretti',  a:0x1f6fff,b:0xffc800,pace:1.000},
-  {code:'LIN',name:'Lindqvist',a:0xff8a1f,b:0x17294d,pace:.992},
-  {code:'OKA',name:'Okafor',   a:0x22b45d,b:0xffffff,pace:.984},
-  {code:'DUV',name:'Duval',    a:0xff6fb5,b:0x1f6fff,pace:.976},
-  {code:'TAN',name:'Tanaka',   a:0xf4f7fb,b:0xff4b4b,pace:.966},
-  {code:'BRA',name:'Brandt',   a:0x2fd0c8,b:0x17294d,pace:.956},
-  {code:'REY',name:'Reyes',    a:0x7b4bff,b:0xffc800,pace:.946},
+  {code:'MOR',name:'Moretti',  a:0x1f6fff,b:0xffc800,pace:1.028},
+  {code:'LIN',name:'Lindqvist',a:0xff8a1f,b:0x17294d,pace:1.020},
+  {code:'OKA',name:'Okafor',   a:0x22b45d,b:0xffffff,pace:1.012},
+  {code:'DUV',name:'Duval',    a:0xff6fb5,b:0x1f6fff,pace:1.004},
+  {code:'TAN',name:'Tanaka',   a:0xf4f7fb,b:0xff4b4b,pace:0.994},
+  {code:'BRA',name:'Brandt',   a:0x2fd0c8,b:0x17294d,pace:0.984},
+  {code:'REY',name:'Reyes',    a:0x7b4bff,b:0xffc800,pace:0.974},
 ];
 // Essy on the radio. Each line is only ever used once.
 export const RADIO={
@@ -56,9 +56,9 @@ export const RADIO={
   cane:['Sugar rush. Use it well.','Candy cane power. Very scientific.','Go, go, go!'],
   gifts:['Shopping during a race. I respect it.','Ten presents! Are any of those for me?'],
   drs:['DRS is open. Go and get him.','Rear wing open. Fly!','Zoom. That’s the technical term.'],
-  lap2:['Handsome and fast? Pick a struggle.'],
+  lap2:['Okayyy, handsome and fast? Pick a struggle.'],
   lap3:['Last lap, Batman. I’m still cheering.'],
-  lead:['P1! I’m telling everybody that’s my man.'],
+  lead:['Okayyy! P1. I’m telling everybody that’s my man.'],
   fastest:['Fastest lap! Show-off.'],
 };
 export const RACE_END=[
@@ -82,42 +82,42 @@ export const BUGS=[
   {file:'christmas.tsx',code:['const christmas = {','  recipient: "Fiyin",','  gifts: 5,','  joy: Infinity,','  from: "Essy",','};'],
    q:'Forget JavaScript for a second. Which property is causing all this joy?',o:['recipient','gifts','joy','from'],a:0,
    yes:'Correct. It’s you. Annoying, isn’t it?',no:['','Gifts are nice, but think about who’s getting them.','That’s the symptom. Find the cause.','Flattering, and I’ll remember it. But no.']},
-  {file:'gift.css',code:['.box {','  display: grid;','  /* one line missing */','}'],box:['display:grid;place-items:center','display:grid;text-align:center','display:grid'],
-   q:'Centre the present. Yes, really.',o:['place-items: center;','text-align: center;','margin: vibes;'],a:0,
-   yes:'You centred a div on Christmas Day. I’ll try not to be too impressed.',no:['','Nothing moved. We’ve all been there.','I respect it, but the browser doesn’t.']},
-  {file:'Gift.tsx',code:['function Gift() {','  const [open, setOpen] = useState(false);','  return (','    <button onClick={setOpen(true)}>','      {open ? "love" : "Open me"}','    </button>','  );','}'],lines:true,
-   q:'This crashes before you can open it. Tap the broken line.',a:3,
-   yes:'Yes! Too many re-renders. Good thing I didn’t pay you to build this.',no:'That line is innocent. Look at what happens on click.'},
+  {file:'message.css',kind:'opacity',q:'There’s a little message hiding in the preview. Bring its opacity up to 1 to read it.',
+   note:'I like having you to talk to about the little things that happen in my day. Even the ones that really didn’t need reporting.',
+   yes:'There you go. Some things are worth making visible.'},
+  {file:'Inbox.tsx',kind:'inbox',q:'Something isn’t quite right with this inbox. Fix the click handler, run the preview, and open the notification.',
+   note:'I never know whether the next screenshot you send me is going to make me laugh or have me raising an eyebrow. Please don’t stop sending them.',
+   yes:'Okayyy, the inbox works. You may now resume your very important work of sending me random things.'},
 ];
 
 // ---- Tree ----
 export const ORNAMENTS=[
-  {t:'a little compliment',b:'You’re sweet with your words. And quite handsome, too, but you’ve heard enough about that today.'},
-  {t:'something I notice',b:'I notice that you think about what would make me happy, even when you can only do a little. It matters to me more than you probably realise.'},
-  {t:'for the days that feel a bit long',b:'I know you’re putting a lot into the things you want to do. I hope you give yourself some credit for how far you’ve come, too. I’m rooting for you.'},
-  {t:'something I enjoy',b:'I like hearing about your day. Even when neither of us has anything remotely interesting to report, I’m still quite happy to hear from you.'},
-  {t:'one very generous free pass',b:'Good for one “Essy was wrong”, said out loud, with my full chest. Works once. Please use it responsibly.'},
+  {t:'a compliment',b:'You’re handsome, by the way. I don’t think I’ve actually told you that. So there you go. Don’t let it get to your head.'},
+  {t:'a small confession',b:'Sometimes your name pops up on my phone and I’m already smiling before I’ve even opened the message. So much for being nonchalant.'},
+  {t:'an unsolicited report',b:'Your flirting is working, by the way. This is all the feedback you’re getting. I refuse to be responsible for what it does to your ego.'},
+  {t:'the Batman clause',b:'Gotham is going to have to share you with me. I think that’s a perfectly reasonable arrangement.'},
+  {t:'a free pass',b:'Redeemable for one very well-deserved “I told you so” when you’re right. I’ll even admit it. Use it wisely, Batman.'},
 ];
 
 // ---- Dates ---- (art: which picture goes on the card)
 export const DATES=[
   {t:'the Messi masterclass',b:'You pick his best match and explain why he’s the greatest. I ask annoying questions the whole way through.',bg:'#3db8ff',dk:'#1b8fdc',art:'goat'},
-  {t:'the race day date',b:'We watch a Grand Prix together and each pick a driver. If yours loses, you’re buying the snacks for the next one.',bg:'#ff4b4b',dk:'#d8343c',art:'f1'},
-  {t:'the competitive date',b:'Games, far too much banter, and the loser owes the winner food.',bg:'#ffb800',dk:'#e09a00',art:'trophy'},
-  {t:'the chill date',b:'A movie, snacks and absolutely no productive activities.',bg:'#7b4bff',dk:'#5d30d6',art:'penguin'},
-  {t:'food and gist',b:'We find somewhere good to eat and spend far too long talking.',bg:'#22b45d',dk:'#16894a',art:'ginger'},
-  {t:'the developer date',b:'We build something completely useless together. I’m the client, and I will change my mind.',bg:'#17294d',dk:'#0d1a35',art:'code'},
-  {t:'a little adventure',b:'A place neither of us has been. We walk around, get food and take our first proper pictures.',bg:'#ff6fb5',dk:'#dd4a94',art:'snowman'},
+  {t:'the question jar',b:'We go somewhere quiet and bring a few questions we’ve never asked each other. No phones until we run out of things to say.',bg:'#ff4b4b',dk:'#d8343c',art:'ginger'},
+  {t:'the competitive date',b:'Arcade games or board games. Winner gets bragging rights until the next time we play.',bg:'#ffb800',dk:'#e09a00',art:'trophy'},
+  {t:'my movie pick',b:'I pick a movie I think you’ll actually enjoy and try to convince you to watch it with me. Give me a chance, Batman.',bg:'#7b4bff',dk:'#5d30d6',art:'penguin'},
+  {t:'the developer date',b:'We build something completely useless together. I’m the client, and I will change my mind.',bg:'#22b45d',dk:'#16894a',art:'code'},
+  {t:'the playlist swap',b:'We make each other a five-song playlist and listen together. I want the reasoning behind every single song.',bg:'#17294d',dk:'#0d1a35',art:'surprise'},
+  {t:'a little adventure',b:'Pick a place neither of us has been. We explore it, take pictures and see what we find.',bg:'#ff6fb5',dk:'#dd4a94',art:'snowman'},
 ];
 
 // ---- Letter ----
 export const LETTER=[
   'Fiyin,',
   'I hope I got a few smiles out of you today. I had fun making this for you, even though I probably gave it a little more attention than I originally planned.',
-  'I’ve really enjoyed getting to know you these past few months. I like that we can go from a proper conversation about something serious to teasing each other over the most ridiculous things. And somehow, hearing about your day has become one of the things I look forward to in mine.',
-  'You’re really sweet to me, you know. I notice the effort you make, the things you think to do for me, and the way you care even in the smallest ways. I appreciate it. You don’t have to do anything extraordinary for those things to mean something to me.',
+  'I’ve really enjoyed getting to know you these past few months. I like that we can go from a conversation about something serious to you sending me the most unserious things you find on Twitter. Between the screenshots that make me laugh and the outright weird Reddit posts you send me, I never quite know what I’m about to open. And somehow, hearing about your day has become one of the things I look forward to in mine.',
+  'You’re really sweet, you know. I notice the effort you make and the way you care even in the smallest ways. I appreciate it. You don’t have to do anything extraordinary for those things to mean something to me.',
   'I hope the coming year is good to you. I hope the things you’ve been working towards start to fall into place, and that you get to do work you’re proud of. On the days when things don’t quite go your way, I hope you’re kind to yourself, too. I’m rooting for you, Fiyin.',
   'I wish we got to see each other more often, but I’m happy we found our way into each other’s everyday lives. I’m looking forward to more time with you, and getting to know all the other sides of you I haven’t met yet.',
   'Merry Christmas, Batman. I love you.',
 ];
-export const SIGN='Essy';
+export const SIGN='Estherr';

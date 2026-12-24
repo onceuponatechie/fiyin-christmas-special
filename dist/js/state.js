@@ -4,7 +4,7 @@ export const KEY='fiyin-xmas-v3';
 export const MAX=Object.fromEntries(LEVELS.filter(l=>l.max).map(l=>[l.id,l.max]));
 export const TOTAL=Object.values(MAX).reduce((a,b)=>a+b,0);
 export const RETRIES=1; // one rematch each for the race and the penalties
-export const fresh=()=>({done:{},pts:{},tries:{},orn:[],date:null,said:[],opened:false,best:null,sound:true});
+export const fresh=()=>({done:{},pts:{},tries:{},orn:[],date:null,said:[],opened:false,introSeen:false,best:null,sound:true});
 const num=(v,a,b)=>Math.min(b,Math.max(a,Number(v)||0));
 export function restore(raw){const s=fresh();let x;try{x=JSON.parse(raw)}catch{return s}if(!x||typeof x!=='object')return s;
   for(const k in MAX)if(x.pts?.[k]!=null)s.pts[k]=num(x.pts[k],0,MAX[k]);
@@ -12,7 +12,7 @@ export function restore(raw){const s=fresh();let x;try{x=JSON.parse(raw)}catch{r
   for(const l of LEVELS){if(!x.done?.[l.id])break;s.done[l.id]=true}
   for(const k of ['race','shoot'])if(x.tries?.[k])s.tries[k]=num(x.tries[k],0,99);
   if(Array.isArray(x.orn))s.orn=[...new Set(x.orn)].filter(i=>i>=0&&i<5);if(Array.isArray(x.said))s.said=x.said.filter(t=>typeof t==='string');
-  if(Number.isInteger(x.date)&&x.date>=0)s.date=x.date;s.opened=!!x.opened;s.sound=x.sound!==false;s.best=Number(x.best)||null;return s}
+  if(Number.isInteger(x.date)&&x.date>=0)s.date=x.date;s.opened=!!x.opened;s.introSeen=!!x.introSeen;s.sound=x.sound!==false;s.best=Number(x.best)||null;return s}
 export const total=s=>Object.values(s.pts).reduce((a,b)=>a+b,0);
 export const current=s=>LEVELS.findIndex(l=>!s.done[l.id]);          // -1 when everything is finished
 export const unlocked=(s,i)=>i===0||!!s.done[LEVELS[i-1].id];
