@@ -40,7 +40,8 @@ function makeDOM(storage){
     }
     setAttribute(k,v){this.attrs[k]=v}
     removeAttribute(k){delete this.attrs[k]}
-    focus(){} scrollIntoView(){} append(){}
+    focus(){this.focused=true} scrollIntoView(){} append(){}
+    showModal(){this.open=true} close(){this.open=false}
     click(){if(!this.disabled&&!this.hidden)this.onclick?.()}
   }
   const fixed=Object.fromEntries(['app','bar','christmasSnow','ptstar','marks','fill','meter','pts','quit'].map(i=>[i,new El()]));
@@ -98,4 +99,48 @@ test('a completed save reopens from the envelope and allows a full warm-up repla
     assert.equal(partialDOM.nodes()[1].attrs.locked,false);
     assert.equal(partialDOM.nodes()[2].attrs.locked,true);
   }finally{Object.assign(globalThis,original)}
+});
+
+
+test('reset requires confirmation, clears the saved journey, and returns to the invitation',async()=>{
+  const s=S.fresh();for(const l of LEVELS){if(l.max)S.score(s,l.id,l.max);S.finish(s,l.id)}
+  s.introSeen=true;s.tries={race:2,shoot:2};s.orn=[0,1,2,3,4];s.opened=true;s.date=3;s.best=120;s.said=['Hello'];s.sound=false;
+  const storage={[S.KEY]:JSON.stringify(s),unrelated:'keep me'};
+  const d=makeDOM(storage),original=Object.fromEntries(Object.keys(d.globals).map(k=>[k,globalThis[k]]));
+  try{
+    Object.assign(globalThis,d.globals);await import('../dist/js/app.js?reset-completed');
+    d.get('openInvite').click();await new Promise(r=>setTimeout(r,15));d.get('st').click();
+    const originalSave=storage[S.KEY];
+    assert.ok(d.get('resetJourney'));assert.match(d.app.innerHTML,/Back to the beginning, Batman/);
+    d.get('resetJourney').click();assert.equal(d.get('resetDialog').open,true);assert.equal(d.get('keepProgress').focused,true);
+    assert.equal(storage[S.KEY],originalSave);
+    d.get('keepProgress').click();assert.equal(d.get('resetDialog').open,false);assert.equal(storage[S.KEY],originalSave);
+    d.get('confirmReset').click();assert.equal(storage[S.KEY],originalSave);
+    d.get('resetJourney').click();d.get('resetDialog').close();assert.equal(storage[S.KEY],originalSave);
+    d.get('resetJourney').click();d.get('confirmReset').click();
+    assert.deepEqual(S.restore(storage[S.KEY]),{...S.fresh(),sound:false});
+    assert.equal(storage.unrelated,'keep me');assert.equal(d.get('pts').textContent,0);
+    assert.ok(d.get('unseal'));assert.ok(!d.get('resetDialog'));
+    d.get('openInvite').click();await new Promise(r=>setTimeout(r,15));
+    assert.match(d.app.innerHTML,/Let’s begin/);d.get('st').click();
+    assert.equal(d.nodes()[0].attrs.locked,false);assert.ok(d.nodes().slice(1).every(n=>n.attrs.locked));
+    const reloaded=makeDOM(storage);Object.assign(globalThis,reloaded.globals);
+    await import('../dist/js/app.js?reset-reload');
+    assert.ok(reloaded.get('unseal'));assert.equal(S.total(S.restore(storage[S.KEY])),0);
+  }finally{Object.assign(globalThis,original)}
+});
+
+test('the envelope has time to lift the paper before unfolding the welcome note',async()=>{
+  const storage={},d=makeDOM(storage),original=Object.fromEntries(Object.keys(d.globals).map(k=>[k,globalThis[k]]));
+  const savedTimer=globalThis.setTimeout,timers=[];
+  try{
+    Object.assign(globalThis,d.globals);globalThis.matchMedia=()=>({matches:false});
+    await import('../dist/js/app.js?envelope-unfold');
+    globalThis.setTimeout=(fn,ms)=>{timers.push({fn,ms});return timers.length};
+    assert.match(d.app.innerHTML,/invite-preview-title">Well, hello, Fiyin/);
+    d.get('openInvite').click();assert.ok(d.get('unseal').classList.contains('opening'));
+    assert.ok(d.get('invitationDoor').classList.contains('invitation-opening'));assert.ok(d.get('openInvite').disabled);
+    assert.equal(timers.length,1);assert.ok(timers[0].ms>=1300);assert.ok(!d.get('st'));
+    timers.shift().fn();assert.match(d.app.innerHTML,/welcome-paper unfolded/);assert.ok(d.get('st'));
+  }finally{globalThis.setTimeout=savedTimer;Object.assign(globalThis,original)}
 });

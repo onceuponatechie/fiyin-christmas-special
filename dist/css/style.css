@@ -239,3 +239,30 @@ main:focus{outline:0}[hidden]{display:none!important}
 .journey-veil span{font-size:clamp(44px,9vw,76px);line-height:1;color:#f9d98b;text-shadow:0 0 24px #f9d98b80,0 0 60px #f9d98b40}
 .journey-entering #christmasSnow{z-index:51}
 @media(prefers-reduced-motion:reduce){.journey-veil{display:none}}
+
+/* Quiet footer action and an explicit, keyboard-accessible confirmation. */
+.foot-actions{width:min(560px,100%);margin:16px auto 0}
+.reset-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 0;font-size:14px;font-weight:700;color:#0d2c25;text-decoration:underline;text-underline-offset:4px}
+.reset-link:hover{color:#06301d}.reset-link:focus-visible{outline-color:#0d2c25}
+.reset-dialog{width:min(460px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;margin:auto;padding:28px 24px;border:2px solid #dfc998;border-radius:18px;background:#fffaeb;color:#254237;box-shadow:0 16px 42px #09261c70}
+.reset-dialog::backdrop{background:#0d2924bb;backdrop-filter:blur(2px)}
+.reset-star{display:block;font-size:30px;line-height:1;color:#b5822e;margin-bottom:14px}
+.reset-dialog h2{font-size:clamp(25px,6vw,32px);color:#a82d35;margin-bottom:12px}
+.reset-dialog p{font-size:16px;line-height:1.55}
+.reset-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.reset-actions .btn{flex:1 1 150px;font-size:15px;min-height:49px;padding:9px 12px 11px}
+.reset-actions .reset-confirm{--t:#a82d35}
+.reset-dialog :focus-visible{outline-color:#315b44}
+
+/* Let the flap lift first, draw the whole note out, and gently unfold it. */
+.invite-preview-title{font:600 clamp(16px,4.5vw,24px)/1.08 Fredoka,sans-serif;color:#b7353e}
+.invite-preview-text{font:500 clamp(10px,2.7vw,13px)/1.4 Round,sans-serif;max-width:95%;color:#315b44}
+.invite-paper{padding:7px;gap:4px;overflow:hidden}
+.invite-paper-star{font-size:19px;line-height:1}
+.invitation-opening .door-inner>.story-kicker,.invitation-opening .door-inner>h1,.invitation-opening .door-inner>p,.invitation-opening #openInvite{opacity:0;transition:opacity .3s ease}
+.invite-envelope.opening .invite-paper{transition:none;animation:draw-invitation 1.26s cubic-bezier(.23,.76,.28,1) both}
+@keyframes draw-invitation{0%,29%{transform:translateY(0)}85%,100%{transform:translateY(-108%)}}
+.welcome-paper.unfolded{animation:unfold-welcome .6s cubic-bezier(.2,.75,.25,1) both}
+@keyframes unfold-welcome{from{opacity:.3;transform:translateY(-16px) scale(.91)}to{opacity:1;transform:none}}
+@media(max-height:560px){.invite-preview-text{display:none}.invite-paper-star{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.invite-envelope.opening .invite-paper,.welcome-paper.unfolded{animation:none}.invitation-opening .door-inner>*{transition:none}}
