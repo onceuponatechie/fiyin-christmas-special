@@ -21,6 +21,8 @@ export const nextGift=n=>GIFTS.find(g=>g.min>n);
 export function score(s,id,n){s.pts[id]=Math.max(s.pts[id]||0,num(Math.round(n),0,MAX[id]));return s.pts[id]}
 export const finish=(s,id)=>{const i=LEVELS.findIndex(l=>l.id===id);if(!unlocked(s,i))return false;s.done[id]=true;return true};
 export const canRetry=(s,id)=>(s.tries[id]||0)<=RETRIES&&!s.done.prize;
+// Opening a chapter and earning new points are separate permissions.
+export const canRecordScore=(s,id)=>Object.hasOwn(MAX,id)&&(!s.done[id]||(['race','shoot'].includes(id)&&(s.pts[id]||0)<MAX[id]&&canRetry(s,id)));
 export const racePoints=(pos,gifts)=>[300,265,235,210,185,160,140,120][num(pos,1,8)-1]+Math.min(15,gifts)*10;
 export const kickPoints=goals=>goals*60;
 export const codePoints=wrong=>wrong.reduce((a,w)=>a+Math.max(20,50-w*15),0);

@@ -22,7 +22,7 @@ export const sfx={
   cheer:()=>{const c=audio();if(!c)return;const b=c.createBuffer(1,c.sampleRate*1.4,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/d.length);const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=1100;f.Q.value=.6;g.gain.value=.22;s.connect(f).connect(g).connect(c.destination);s.start()},
 };
 // Picks a line that has never been used, or nothing at all.
-export function pick(ctx,pool,vars={}){const left=pool.filter(t=>!ctx.S.said.includes(t));if(!left.length)return null;const t=left[Math.random()*left.length|0];ctx.S.said.push(t);ctx.save();return t.replace(/\{r\}/g,vars.r||'')}
+export function pick(ctx,pool,vars={}){const used=ctx.radioSaid??ctx.S.said,left=pool.filter(t=>!used.includes(t));if(!left.length)return null;const t=left[Math.random()*left.length|0];used.push(t);if(!ctx.radioSaid)ctx.save();return t.replace(/\{r\}/g,vars.r||'')}
 export const teamHTML='<div class="team" id="team" role="status"><div class="f">E</div><div><small>Essy <i></i><i></i><i></i></small><p id="teamT"></p></div></div>';
 export function radio(){let tm=0,until=0;return{say(t,force){if(!t)return false;const now=performance.now();if(!force&&now<until)return false;const b=document.getElementById('team');if(!b)return false;document.getElementById('teamT').textContent=t;b.classList.add('on');const d=1900+t.length*38;until=now+d;clearTimeout(tm);tm=setTimeout(()=>b.classList.remove('on'),d);return true},busy:()=>performance.now()<until,stop(){clearTimeout(tm)}}}
 export function flash(t){const f=document.getElementById('flash');if(!f)return;f.textContent=t;f.classList.remove('on');void f.offsetWidth;f.classList.add('on')}
